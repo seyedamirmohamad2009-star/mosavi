@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>داشبورد | درس‌یار</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:tahoma,sans-serif;
+}
+
+body{
+background:#eef3ff;
+}
+
+header{
+background:#2563eb;
+color:#fff;
+padding:18px;
+text-align:center;
+font-size:26px;
+font-weight:bold;
+}
+
+.container{
+padding:20px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.card{
+background:#fff;
+padding:25px;
+border-radius:15px;
+text-align:center;
+box-shadow:0 5px 15px rgba(0,0,0,.15);
+cursor:pointer;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.card h2{
+color:#2563eb;
+margin-bottom:10px;
+}
+
+footer{
+margin-top:30px;
+text-align:center;
+padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+پنل دانش‌آموز
+</header>
+
+<div class="container">
+
+<div class="card" onclick="msg('جزوه‌ها')">
+<h2>📚</h2>
+<p>جزوه‌ها</p>
+</div>
+
+<div class="card" onclick="msg('آزمون آنلاین')">
+<h2>📝</h2>
+<p>آزمون آنلاین</p>
+</div>
+
+<div class="card" onclick="msg('کارنامه')">
+<h2>📊</h2>
+<p>کارنامه</p>
+</div>
+
+<div class="card" onclick="msg('برنامه هفتگی')">
+<h2>📅</h2>
+<p>برنامه هفتگی</p>
+</div>
+
+<div class="card" onclick="msg('پروفایل')">
+<h2>👤</h2>
+<p>پروفایل</p>
+</div>
+
+<div class="card" onclick="msg('تنظیمات')">
+<h2>⚙️</h2>
+<p>تنظیمات</p>
+</div>
+
+</div>
+
+<footer>
+درس‌یار 2.0
+</footer>
+
+<script>
+function msg(name){
+alert("بخش "+name+" به‌زودی تکمیل می‌شود.");
+}
+</script>
+
+</body>
+</html>

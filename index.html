@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>درس‌یار 2.0</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:tahoma,sans-serif;
+}
+
+body{
+background:#eef3ff;
+}
+
+header{
+background:#2563eb;
+color:white;
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin:0 10px;
+}
+
+.hero{
+height:400px;
+background:linear-gradient(135deg,#2563eb,#60a5fa);
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+.hero h1{
+font-size:40px;
+margin-bottom:15px;
+}
+
+.hero p{
+font-size:20px;
+}
+
+.btn{
+margin-top:20px;
+padding:12px 30px;
+background:white;
+color:#2563eb;
+text-decoration:none;
+border-radius:10px;
+font-weight:bold;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+padding:40px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,.15);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+footer{
+background:#111827;
+color:white;
+text-align:center;
+padding:20px;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+<div class="logo">📚 درس‌یار 2.0</div>
+
+<nav>
+<a href="#">خانه</a>
+<a href="#">ورود</a>
+<a href="#">ثبت نام</a>
+<a href="#">تماس</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>به درس‌یار خوش آمدید</h1>
+<p>سامانه آموزش، آزمون آنلاین و برنامه‌ریزی درسی</p>
+<a class="btn" href="#">شروع کنید</a>
+</section>
+
+<section class="cards">
+
+<div class="card">
+<h2>📚 جزوه‌ها</h2>
+<p>دانلود جزوه‌های درسی.</p>
+</div>
+
+<div class="card">
+<h2>📝 آزمون آنلاین</h2>
+<p>شرکت در آزمون و مشاهده نتیجه.</p>
+</div>
+
+<div class="card">
+<h2>📊 پیشرفت</h2>
+<p>نمایش درصد پیشرفت و نمرات.</p>
+</div>
+
+<div class="card">
+<h2>🎯 برنامه‌ریزی</h2>
+<p>ثبت برنامه روزانه و هفتگی.</p>
+</div>
+
+</section>
+
+<footer>
+© 2026 درس‌یار 2.0
+</footer>
+
+<script>
+alert("به درس‌یار 2.0 خوش آمدید 🎉");
+</script>
+
+</body>
+</html>

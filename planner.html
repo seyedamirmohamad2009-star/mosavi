@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>برنامه‌ریزی | درس‌یار</title>
+
+<style>
+body{
+font-family:tahoma;
+background:#f4f7ff;
+margin:0;
+padding:20px;
+}
+
+.container{
+max-width:600px;
+margin:auto;
+background:#fff;
+padding:20px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+h1{
+text-align:center;
+color:#2f6df6;
+}
+
+input,select,button{
+width:100%;
+padding:12px;
+margin:8px 0;
+border-radius:10px;
+border:1px solid #ccc;
+font-size:16px;
+}
+
+button{
+background:#2f6df6;
+color:#fff;
+border:none;
+cursor:pointer;
+}
+
+button:hover{
+background:#1f55d4;
+}
+
+.item{
+background:#eef3ff;
+padding:12px;
+margin-top:10px;
+border-radius:10px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.delete{
+background:red;
+color:white;
+border:none;
+padding:6px 10px;
+border-radius:8px;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📅 برنامه‌ریزی هفتگی</h1>
+
+<select id="day">
+<option>شنبه</option>
+<option>یکشنبه</option>
+<option>دوشنبه</option>
+<option>سه‌شنبه</option>
+<option>چهارشنبه</option>
+<option>پنجشنبه</option>
+<option>جمعه</option>
+</select>
+
+<input type="text" id="lesson" placeholder="نام درس">
+
+<input type="time" id="time">
+
+<button onclick="addTask()">➕ افزودن برنامه</button>
+
+<div id="list"></div>
+
+</div>
+
+<script>
+
+function addTask(){
+
+let day=document.getElementById("day").value;
+let lesson=document.getElementById("lesson").value;
+let time=document.getElementById("time").value;
+
+if(lesson==""){
+alert("نام درس را وارد کنید");
+return;
+}
+
+let div=document.createElement("div");
+div.className="item";
+
+div.innerHTML=`
+<span>${day} | ${time} | ${lesson}</span>
+<button class="delete" onclick="this.parentElement.remove()">حذف</button>
+`;
+
+document.getElementById("list").appendChild(div);
+
+document.getElementById("lesson").value="";
+document.getElementById("time").value="";
+}
+
+</script>
+
+</body>
+</html>

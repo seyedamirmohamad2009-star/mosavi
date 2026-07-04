@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ثبت آمار روزانه</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:tahoma;
+}
+
+body{
+background:#eef3ff;
+padding:20px;
+}
+
+.container{
+max-width:700px;
+margin:auto;
+background:white;
+padding:20px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+h1{
+text-align:center;
+color:#2563eb;
+margin-bottom:20px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th,td{
+padding:10px;
+text-align:center;
+border-bottom:1px solid #ddd;
+}
+
+input{
+width:90px;
+padding:8px;
+border-radius:8px;
+border:1px solid #ccc;
+text-align:center;
+}
+
+button{
+margin-top:20px;
+width:100%;
+padding:15px;
+border:none;
+background:#2563eb;
+color:white;
+font-size:18px;
+border-radius:10px;
+cursor:pointer;
+}
+
+.summary{
+margin-top:25px;
+background:#f5f8ff;
+padding:15px;
+border-radius:10px;
+font-size:18px;
+line-height:35px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📊 ثبت آمار روزانه</h1>
+
+<table>
+
+<tr>
+<th>درس</th>
+<th>ساعت</th>
+<th>تست</th>
+</tr>
+
+<tr>
+<td>🧬 زیست</td>
+<td><input type="number" class="hour"></td>
+<td><input type="number" class="test"></td>
+</tr>
+
+<tr>
+<td>⚗ شیمی</td>
+<td><input type="number" class="hour"></td>
+<td><input type="number" class="test"></td>
+</tr>
+
+<tr>
+<td>📐 ریاضی</td>
+<td><input type="number" class="hour"></td>
+<td><input type="number" class="test"></td>
+</tr>
+
+<tr>
+<td>⚡ فیزیک</td>
+<td><input type="number" class="hour"></td>
+<td><input type="number" class="test"></td>
+</tr>
+
+<tr>
+<td>📖 دینی</td>
+<td><input type="number" class="hour"></td>
+<td><input type="number" class="test"></td>
+</tr>
+
+<tr>
+<td>🌍 زمین</td>
+<td><input type="number" class="hour"></td>
+<td><input type="number" class="test"></td>
+</tr>
+
+<tr>
+<td>🇬🇧 زبان</td>
+<td><input type="number" class="hour"></td>
+<td><input type="number" class="test"></td>
+</tr>
+
+<tr>
+<td>📚 فارسی</td>
+<td><input type="number" class="hour"></td>
+<td><input type="number" class="test"></td>
+</tr>
+
+<tr>
+<td>🕌 عربی</td>
+<td><input type="number" class="hour"></td>
+<td><input type="number" class="test"></td>
+</tr>
+
+</table>
+
+<button onclick="saveStats()">ثبت آمار</button>
+
+<div class="summary">
+
+📖 مجموع ساعت مطالعه:
+<span id="totalHour">0</span>
+
+<br>
+
+✍ مجموع تست:
+<span id="totalTest">0</span>
+
+</div><script>
+
+function saveStats(){
+
+let hours=document.querySelectorAll(".hour");
+let tests=document.querySelectorAll(".test");
+
+let totalMinutes=0;
+let totalTests=0;
+
+let lessons=[
+"زیست",
+"شیمی",
+"ریاضی",
+"فیزیک",
+"دینی",
+"زمین",
+"زبان",
+"فارسی",
+"عربی"
+];
+
+let data=[];
+
+for(let i=0;i<lessons.length;i++){
+
+let h=Number(hours[i].value)||0;
+let t=Number(tests[i].value)||0;
+
+totalMinutes+=h*60;
+totalTests+=t;
+
+data.push({
+lesson:lessons[i],
+hour:h,
+test:t
+});
+
+}
+
+let finalHour=Math.floor(totalMinutes/60);
+let finalMinute=totalMinutes%60;
+
+document.getElementById("totalHour").innerHTML=
+finalHour+" ساعت و "+finalMinute+" دقیقه";
+
+document.getElementById("totalTest").innerHTML=
+totalTests+" تست";
+
+let today={
+date:new Date().toLocaleDateString("fa-IR"),
+lessons:data,
+totalHour:finalHour,
+totalMinute:finalMinute,
+totalTest:totalTests
+};
+
+localStorage.setItem("todayStats",JSON.stringify(today));
+
+alert("✅ آمار امروز ذخیره شد");
+
+}
+
+</script>
+
+</body>
+</html>

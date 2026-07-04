@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ورود | درس‌یار</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:tahoma,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#2563eb,#60a5fa);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.box{
+background:#fff;
+width:350px;
+padding:30px;
+border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+h2{
+text-align:center;
+margin-bottom:20px;
+color:#2563eb;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:8px;
+font-size:16px;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#2563eb;
+color:#fff;
+border:none;
+border-radius:8px;
+font-size:17px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1747b8;
+}
+
+p{
+text-align:center;
+margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>ورود به درس‌یار</h2>
+
+<input id="username" type="text" placeholder="نام کاربری">
+
+<input id="password" type="password" placeholder="رمز عبور">
+
+<button onclick="login()">ورود</button>
+
+<p>نام کاربری: <b>admin</b><br>رمز: <b>1234</b></p>
+
+</div>
+
+<script>
+function login(){
+
+let user=document.getElementById("username").value;
+let pass=document.getElementById("password").value;
+
+if(user==="admin" && pass==="1234"){
+(location.href = "dashboard.html");
+}else{
+alert("نام کاربری یا رمز عبور اشتباه است ❌");
+}
+
+}
+</script>
+
+</body>
+</html>
